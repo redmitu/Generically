@@ -19,15 +19,15 @@ pub fn apply_material_theme(ctx: &egui::Context) {
     visuals.extreme_bg_color = BG;
     visuals.faint_bg_color = SURFACE_HIGH;
     visuals.widgets.noninteractive.bg_fill = SURFACE;
-    visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0, TEXT);
+    visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0_f32, TEXT);
     visuals.widgets.inactive.bg_fill = SURFACE_HIGH;
-    visuals.widgets.inactive.fg_stroke = Stroke::new(1.0, TEXT);
+    visuals.widgets.inactive.fg_stroke = Stroke::new(1.0_f32, TEXT);
     visuals.widgets.hovered.bg_fill = Color32::from_rgb(57, 60, 72);
-    visuals.widgets.hovered.fg_stroke = Stroke::new(1.0, TEXT);
+    visuals.widgets.hovered.fg_stroke = Stroke::new(1.0_f32, TEXT);
     visuals.widgets.active.bg_fill = PRIMARY;
-    visuals.widgets.active.fg_stroke = Stroke::new(1.0, ON_PRIMARY);
+    visuals.widgets.active.fg_stroke = Stroke::new(1.0_f32, ON_PRIMARY);
     visuals.selection.bg_fill = PRIMARY;
-    visuals.selection.stroke = Stroke::new(1.0, ON_PRIMARY);
+    visuals.selection.stroke = Stroke::new(1.0_f32, ON_PRIMARY);
     visuals.window_rounding = egui::Rounding::same(22.0);
     visuals.widgets.noninteractive.rounding = egui::Rounding::same(16.0);
     visuals.widgets.inactive.rounding = egui::Rounding::same(18.0);
@@ -163,7 +163,7 @@ impl GenericallyApp {
             .fill(SURFACE)
             .stroke(Stroke::new(1.0, Color32::from_rgb(50, 52, 63)))
             .rounding(egui::Rounding::same(22.0))
-            .inner_margin(egui::Margin::same(22))
+            .inner_margin(egui::Margin::same(22.0))
             .show(ui, add_contents)
             .inner
     }
@@ -184,7 +184,7 @@ impl eframe::App for GenericallyApp {
         ctx.request_repaint_after(std::time::Duration::from_millis(200));
 
         egui::TopBottomPanel::top("topbar")
-            .frame(egui::Frame::default().fill(BG).inner_margin(egui::Margin::symmetric(28, 18)))
+            .frame(egui::Frame::default().fill(BG).inner_margin(egui::Margin::symmetric(28.0, 18.0)))
             .show(ctx, |ui| {
                 ui.horizontal(|ui| {
                     ui.label(RichText::new("G").size(26.0).color(PRIMARY));
